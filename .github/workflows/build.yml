@@ -8,16 +8,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip NazorRadar-Android.zip
+        run: unzip -o NazorRadar-Android.zip
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - uses: android-actions/setup-android@v3
-
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - uses: gradle/actions/setup-gradle@v4
         with:
